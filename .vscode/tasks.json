@@ -1,0 +1,34 @@
+{
+  // Ctrl+Shift+B：從頭重新編譯，成功就直接打開遊戲
+  // --fresh = 每次都從新遊戲開始（存到 save_record.txt），不會動到平常的 save.txt
+  // 其他：Ctrl+Shift+P → Tasks: Run Task
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": { "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}" },
+    "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"] }
+  },
+  "tasks": [
+    {
+      "label": "重新編譯並執行遊戲",
+      "type": "shell",
+      "command": "mingw32-make clean; mingw32-make -j8; if ($LASTEXITCODE -eq 0) { .\\LanternKeeper.exe --fresh }",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "只執行遊戲（不重新編譯）",
+      "type": "shell",
+      "command": ".\\LanternKeeper.exe",
+      "problemMatcher": []
+    },
+    {
+      "label": "執行邏輯測試",
+      "type": "shell",
+      "command": "mingw32-make test",
+      "group": "test",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
